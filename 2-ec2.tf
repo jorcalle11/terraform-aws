@@ -21,8 +21,9 @@ resource "aws_vpc" "open_web_ui" {
 }
 
 resource "aws_subnet" "public_subnet" {
-  vpc_id     = aws_vpc.open_web_ui.id
-  cidr_block = cidrsubnet(aws_vpc.open_web_ui.cidr_block, 8, 0)
+  vpc_id                  = aws_vpc.open_web_ui.id
+  cidr_block              = cidrsubnet(aws_vpc.open_web_ui.cidr_block, 8, 0)
+  map_public_ip_on_launch = true
 }
 
 resource "aws_internet_gateway" "open_web_ui_gw" {
@@ -89,6 +90,8 @@ resource "aws_instance" "demo_ubuntu" {
   key_name                    = aws_key_pair.my_public_ssh_key.key_name
   subnet_id                   = aws_subnet.public_subnet.id
   vpc_security_group_ids      = [aws_security_group.allow_ssh_http.id]
+
+  user_data = file("${path.module}/scripts/setup_caddy.sh")
 
   tags = {
     Name        = "DemoInstance"
