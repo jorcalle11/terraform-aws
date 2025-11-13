@@ -1,7 +1,7 @@
 # get latest AMI for Ubuntu
 data "aws_ami" "latest_ubuntu" {
   most_recent = true
-  owners      = ["099720109477"] # Amazon
+  owners      = [var.amazon_ami_owner_id]
 
   filter {
     name   = "name"
@@ -84,7 +84,7 @@ resource "aws_key_pair" "my_public_ssh_key" {
 
 resource "aws_instance" "demo_ubuntu" {
   ami           = data.aws_ami.latest_ubuntu.id
-  instance_type = "t3.micro"
+  instance_type = var.aws_instance_type
 
   associate_public_ip_address = true
   key_name                    = aws_key_pair.my_public_ssh_key.key_name
@@ -96,6 +96,6 @@ resource "aws_instance" "demo_ubuntu" {
   tags = {
     Name        = "DemoInstance"
     Creator     = "Terraform"
-    Environment = "Dev"
+    Environment = var.environment
   }
 }
