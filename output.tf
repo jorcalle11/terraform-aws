@@ -10,7 +10,7 @@ output "vpc_id" {
 
 output "public_subnet_id" {
   description = "The ID of the public subnet"
-  value       = aws_subnet.public_subnet.id
+  value       = [aws_subnet.public_subnet_a.id, aws_subnet.public_subnet_b.id]
 }
 
 output "security_group_id" {
@@ -31,4 +31,14 @@ output "instance_id" {
 output "ec2_public_ip" {
   description = "The public IP address of the EC2 instance"
   value       = aws_instance.demo_ubuntu.public_ip
+}
+
+output "ec2_public_dns" {
+  description = "The public DNS of the EC2 instance"
+  value       = aws_instance.demo_ubuntu.public_dns
+}
+
+output "aws_lb_dns_name" {
+  description = "The DNS name of the AWS Load Balancer"
+  value       = aws_lb.web_alb.dns_name
 }
